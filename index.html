@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Women's Day My Lola ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+text-align:center;
+color:#333;
+overflow-x:hidden;
+}
+
+#lockScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#ff9a9e;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+z-index:9999;
+color:white;
+}
+
+.container{
+background:white;
+padding:35px;
+border-radius:15px;
+max-width:700px;
+margin:60px auto;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+position:relative;
+z-index:2;
+}
+
+h1{
+color:#ff4d6d;
+}
+
+.timeline{
+text-align:left;
+margin-top:25px;
+}
+
+.timeline p{
+margin:10px 0;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:8px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#e63956;
+}
+
+.meter{
+width:100%;
+background:#ffd6de;
+border-radius:20px;
+height:20px;
+margin-top:20px;
+overflow:hidden;
+}
+
+.meterFill{
+height:100%;
+width:0%;
+background:#ff4d6d;
+transition:width 0.4s;
+}
+
+#secret{
+display:none;
+margin-top:20px;
+font-size:18px;
+}
+
+#letter{
+display:none;
+margin-top:25px;
+padding:20px;
+background:#fff0f3;
+border-radius:10px;
+line-height:1.6;
+}
+
+#question{
+display:none;
+margin-top:25px;
+}
+
+#answer{
+display:none;
+margin-top:20px;
+font-size:20px;
+font-weight:bold;
+color:#ff4d6d;
+}
+
+.hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:1;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+color:#ff4d6d;
+font-size:20px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-110vh);opacity:0;}
+}
+
+.followHeart{
+position:fixed;
+font-size:20px;
+pointer-events:none;
+animation:fade 1s forwards;
+}
+
+@keyframes fade{
+to{opacity:0;transform:translateY(-20px);}
+}
+
+.firework{
+position:fixed;
+font-size:26px;
+animation:boom 1s forwards;
+pointer-events:none;
+}
+
+@keyframes boom{
+0%{transform:scale(0);opacity:1;}
+100%{transform:scale(2);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+<h1>Private Page 🔒</h1>
+<p style="font-size:20px;">Are you Lola?</p>
+
+<button onclick="enterPage()" style="background:white;color:black;margin-right:10px;">Yes ❤️</button>
+<button onclick="notYou()">No</button>
+
+<p id="wrongText"></p>
+</div>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+<h1>Happy Women's Day My Lola ❤️</h1>
+
+<p>
+Today the world celebrates strong women,
+but today I celebrate one woman in particular.
+<br><br>
+<b>You.</b>
+</p>
+
+<div class="timeline">
+
+<h2>Our Story</h2>
+
+<p>📍 <b>How we met:</b> I can never forget the day I met the most perfect girl I ever met. I'm so happy I sent you that message first.</p>
+
+<p>😂 <b>Funniest moment:</b> You're one of the few people who truly makes me laugh from my heart.</p>
+
+<p>❤️ <b>My favorite thing about you:</b> It's impossible to choose just one thing. I love everything about you.</p>
+
+</div>
+
+<button onclick="loveClick()">Click if you're the most amazing woman</button>
+
+<div class="meter">
+<div class="meterFill" id="loveMeter"></div>
+</div>
+
+<div id="secret">
+✨ I knew it was you.
+<br><br>
+<button onclick="openLetter()">Open your secret letter 💌</button>
+</div>
+
+<div id="letter">
+
+Dear Beautiful,
+
+On this day the world celebrates women —
+their strength, kindness, and courage.
+
+And every time I think about those things,
+I think about you.
+
+You inspire me more than you realize.
+
+Happy Women's Day.
+
+— your mars ❤️
+
+<br><br>
+
+<button onclick="showQuestion()">One more thing ❤️</button>
+
+</div>
+
+<div id="question">
+
+<h2>Will you keep being my favorite person?</h2>
+
+<button onclick="finalAnswer()">Yes ❤️</button>
+<button onclick="finalAnswer()">Of course ❤️</button>
+
+</div>
+
+<div id="answer">
+I was sure of that my baby 🥹.
+</div>
+
+</div>
+
+<script>
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+document.querySelector(".hearts").appendChild(heart);
+setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,400);
+
+function spawnHeart(x,y){
+const h=document.createElement("div");
+h.className="followHeart";
+h.innerHTML="❤️";
+h.style.left=x+"px";
+h.style.top=y+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1000);
+}
+
+document.addEventListener("mousemove",(e)=>spawnHeart(e.clientX,e.clientY));
+document.addEventListener("touchmove",(e)=>spawnHeart(e.touches[0].clientX,e.touches[0].clientY));
+
+let love=0;
+
+function loveClick(){
+if(love<100){
+love+=20;
+document.getElementById("loveMeter").style.width=love+"%";
+}
+
+if(love>=100){
+document.getElementById("secret").style.display="block";
+fireworks();
+}
+}
+
+function fireworks(){
+for(let i=0;i<40;i++){
+const f=document.createElement("div");
+f.className="firework";
+f.innerHTML="❤️";
+f.style.left=(window.innerWidth/2 + Math.random()*300-150)+"px";
+f.style.top=(window.innerHeight/2 + Math.random()*300-150)+"px";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+}
+
+function openLetter(){
+document.getElementById("letter").style.display="block";
+}
+
+function showQuestion(){
+document.getElementById("question").style.display="block";
+}
+
+function finalAnswer(){
+document.getElementById("answer").style.display="block";
+fireworks();
+}
+
+function enterPage(){
+document.getElementById("lockScreen").style.display="none";
+fireworks();
+}
+
+function notYou(){
+document.getElementById("wrongText").innerText="Sorry 😅 this page is only for Lola.";
+}
+
+</script>
+
+</body>
+</html>
